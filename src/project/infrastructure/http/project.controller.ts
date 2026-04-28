@@ -14,7 +14,7 @@ export class ProjectController {
   ) {}
 
   @Post()
-  async create(@Body() body: { name: string; description: string }) {
+  async create(@Body() body: { name: string; description?: string }) {
     return this.createProjectUseCase.execute(body.name, body.description);
   }
 
