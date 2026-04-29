@@ -14,19 +14,19 @@ export class TypeOrmProjectRepository implements ProjectRepository {
 
   async findAll(): Promise<Project[]> {
     const entities = await this.repository.find();
-    return entities.map(e => new Project(e.id, e.name, e.description, e.createdAt));
+    return entities.map(e => new Project(e.id, e.name, e.createdAt, e.description));
   }
 
   async findById(id: string): Promise<Project | null> {
     const entity = await this.repository.findOneBy({ id });
     if (!entity) return null;
-    return new Project(entity.id, entity.name, entity.description, entity.createdAt);
+    return new Project(entity.id, entity.name, entity.createdAt, entity.description);
   }
 
   async save(project: Project): Promise<Project> {
     const entity = this.repository.create(project);
     const saved = await this.repository.save(entity);
-    return new Project(saved.id, saved.name, saved.description, saved.createdAt);
+    return new Project(saved.id, saved.name, saved.createdAt, saved.description);
   }
 
   async update(id: string, data: Partial<Project>): Promise<Project | null> {

@@ -15,6 +15,9 @@ export class TypeOrmTaskRepository implements TaskRepository {
   async findByProject(projectId: string): Promise<Task[]> {
     const entities = await this.repository.find({
       where: { projectId },
+      order: {
+        createdAt: 'DESC'
+      }
     });
     return entities.map(this.mapToDomain);
   }
