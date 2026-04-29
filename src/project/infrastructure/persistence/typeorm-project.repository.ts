@@ -13,7 +13,11 @@ export class TypeOrmProjectRepository implements ProjectRepository {
   ) {}
 
   async findAll(): Promise<Project[]> {
-    const entities = await this.repository.find();
+    const entities = await this.repository.find({
+      order: {
+        createdAt: 'ASC'
+      }
+    });
     return entities.map(e => new Project(e.id, e.name, e.createdAt, e.description));
   }
 

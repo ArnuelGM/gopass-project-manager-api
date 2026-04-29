@@ -47,15 +47,14 @@ export class Task {
   }
 
   public update(data: Partial<Omit<Task, 'id' | 'projectId' | 'createdAt'>>): void {
-    if (data.title !== undefined) this.title = data.title;
-    if (data.description !== undefined) this.description = data.description;
-    if (data.finishDate !== undefined) this.finishDate = data.finishDate;
+    if (!!data.title) this.title = data.title;
+    if (!!data.description) this.description = data.description;
+    if (!!data.finishDate) this.finishDate = data.finishDate;
+    if (!!data.priority) this.priority = data.priority;
     
-    if (data.status !== undefined) {
+    if (!!data.status) {
       this.status = data.status;
       this.finishedAt = (data.status === TaskStatus.DONE) ? new Date() : null;
     }
-
-    if (data.priority !== undefined) this.priority = data.priority;
   }
 }
