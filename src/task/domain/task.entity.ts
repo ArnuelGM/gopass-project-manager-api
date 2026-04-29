@@ -55,5 +55,7 @@ export class Task {
       this.status = data.status;
       this.finishedAt = (data.status === TaskStatus.DONE) ? new Date() : null;
     }
+
+    if (data.priority !== undefined) this.priority = data.priority;
   }
 }
