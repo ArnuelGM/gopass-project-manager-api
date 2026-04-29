@@ -1,5 +1,5 @@
 import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, ManyToOne, JoinColumn } from 'typeorm';
-import { TaskStatus } from '../../domain/task.entity';
+import { TaskPriority, TaskStatus } from '../../domain/task.entity';
 import { ProjectSchema } from '../../../project/infrastructure/persistence/project.schema'
 
 @Entity('tasks')
@@ -15,6 +15,9 @@ export class TaskSchema {
 
   @Column({ type: 'enum', enum: TaskStatus, default: TaskStatus.TODO })
   status: TaskStatus;
+
+  @Column({ type: 'enum', enum: TaskPriority, default: TaskPriority.MEDIUM })
+  priority: TaskPriority;
 
   @CreateDateColumn()
   createdAt: Date;

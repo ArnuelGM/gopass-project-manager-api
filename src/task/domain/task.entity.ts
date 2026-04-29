@@ -6,6 +6,12 @@ export enum TaskStatus {
   BLOCKED = 'blocked',
 }
 
+export enum TaskPriority {
+  HIGH = 'high',
+  MEDIUM = 'medium',
+  LOW = 'low'
+}
+
 export class Task {
   constructor(
     public readonly id: string,
@@ -13,6 +19,7 @@ export class Task {
     public title: string,
     public description: string | null,
     public status: TaskStatus,
+    public priority: TaskPriority,
     public createdAt: Date,
     public finishDate: Date | null,
     public finishedAt: Date | null,
@@ -20,8 +27,10 @@ export class Task {
 
   public static create(
     projectId: string, 
-    title: string, 
-    description?: string, 
+    title: string,
+    description?: string,
+    status?: TaskStatus,
+    priority?: TaskPriority,
     finishDate?: Date
   ): Task {
     return new Task(
@@ -29,7 +38,8 @@ export class Task {
       projectId,
       title,
       description || null,
-      TaskStatus.TODO,
+      status ?? TaskStatus.TODO,
+      priority ?? TaskPriority.MEDIUM,
       new Date(),
       finishDate || null,
       null,

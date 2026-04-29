@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { TaskRepository } from '../../domain/task.repository';
-import { Task, TaskStatus } from '../../domain/task.entity';
+import { Task, TaskPriority, TaskStatus } from '../../domain/task.entity';
 import { TaskSchema } from './task.schema';
 
 @Injectable()
@@ -50,6 +50,7 @@ export class TypeOrmTaskRepository implements TaskRepository {
       entity.title,
       entity.description,
       entity.status as TaskStatus,
+      entity.priority as TaskPriority,
       entity.createdAt,
       entity.finishDate,
       entity.finishedAt,

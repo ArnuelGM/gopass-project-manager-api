@@ -1,10 +1,11 @@
 import { TaskRepository } from '../domain/task.repository';
-import { Task, TaskStatus } from '../domain/task.entity';
+import { Task, TaskPriority, TaskStatus } from '../domain/task.entity';
 
 export interface UpdateTaskDto {
   title?: string;
   description?: string;
   status?: TaskStatus;
+  priority?: TaskPriority;
   finishDate?: Date;
 }
 
